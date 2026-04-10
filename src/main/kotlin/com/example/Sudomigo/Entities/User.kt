@@ -1,6 +1,8 @@
+package com.example.Sudomigo.Entities
 
 
-@Entity
 data class User(
-    val id:Int=0
+    val id:Int=0,
+    val username:String,
+    val email:String
 )

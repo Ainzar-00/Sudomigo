@@ -14,6 +14,16 @@ java {
 		languageVersion = JavaLanguageVersion.of(17)
 	}
 }
+tasks.processResources {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+sourceSets {
+    main {
+        resources {
+            srcDirs("src/main/resources")
+        }
+    }
+}
 
 repositories {
 	mavenCentral()
@@ -25,6 +35,12 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-websocket")
 	implementation("org.jetbrains.kotlin:kotlin-reflect")
 	implementation("tools.jackson.module:jackson-module-kotlin")
+    // Jakarta EE APIs (no implementation, just interfaces)
+    implementation("jakarta.inject:jakarta.inject-api:2.0.1") // @Inject
+    implementation("jakarta.persistence:jakarta.persistence-api:3.1.0")
+
+    implementation("com.fasterxml.jackson.module:jackson-module-kotlin:2.17.0")
+
 	runtimeOnly("com.h2database:h2")
 	runtimeOnly("com.mysql:mysql-connector-j")
 	testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
